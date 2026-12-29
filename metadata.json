@@ -1,0 +1,6 @@
+{
+  "name": "Cozy Valley",
+  "description": "A cozy 2D isometric village simulator with farming, fishing, house decoration, customizable villagers, relaxing ambient music, and dynamic day-night lighting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

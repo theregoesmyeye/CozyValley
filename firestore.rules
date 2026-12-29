@@ -1,0 +1,207 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidNumber(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidVillageProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.villageName is string && data.villageName.size() >= 1 && data.villageName.size() <= 30 &&
+        data.coins is int && data.coins >= 0 && data.coins <= 9999999 &&
+        data.dayCount is int && data.dayCount >= 1 && data.dayCount <= 999999 &&
+        isValidNumber(data.timeOfDayHours, 0, 24) &&
+        data.timeSpeedMultiplier is int && data.timeSpeedMultiplier >= 1 && data.timeSpeedMultiplier <= 20 &&
+        data.timePaused is bool &&
+        isValidNumber(data.playerX, 0, 15) &&
+        isValidNumber(data.playerY, 0, 15) &&
+        data.playerFacing in ['NORTH', 'SOUTH', 'EAST', 'WEST'] &&
+        data.avatarSkin in ['FAIR', 'WARM', 'GOLDEN', 'CARAMEL', 'DEEP'] &&
+        data.avatarHairStyle in ['BOB', 'CURLS', 'BUN', 'SHORT', 'PONYTAIL'] &&
+        data.avatarHairColor in ['CHESTNUT', 'HONEY', 'EBONY', 'AUBURN', 'SILVER', 'BERRY'] &&
+        data.avatarOutfit in ['OVERALLS', 'CARDIGAN', 'APRON', 'VEST', 'SWEATER'] &&
+        data.avatarOutfitColor in ['SAGE', 'TERRACOTTA', 'INDIGO', 'OCHRE', 'PLUM', 'CREAM'] &&
+        data.avatarHat in ['NONE', 'SUNHAT', 'BEANIE', 'FLOWER_CROWN', 'BERET'] &&
+        data.avatarAccessory in ['NONE', 'GLASSES', 'SCARF', 'BACKPACK'] &&
+        data.seedsTurnip is int && data.seedsTurnip >= 0 && data.seedsTurnip <= 9999 &&
+        data.seedsStrawberry is int && data.seedsStrawberry >= 0 && data.seedsStrawberry <= 9999 &&
+        data.seedsSunflower is int && data.seedsSunflower >= 0 && data.seedsSunflower <= 9999 &&
+        data.seedsPumpkin is int && data.seedsPumpkin >= 0 && data.seedsPumpkin <= 9999 &&
+        data.seedsLavender is int && data.seedsLavender >= 0 && data.seedsLavender <= 9999 &&
+        data.harvestCount is int && data.harvestCount >= 0 && data.harvestCount <= 999999 &&
+        data.totalFishCaught is int && data.totalFishCaught >= 0 && data.totalFishCaught <= 999999 &&
+        data.ownedFurniture is list && data.ownedFurniture.size() <= 40 &&
+          (data.ownedFurniture.size() == 0 || data.ownedFurniture[0] is string) &&
+        data.musicEnabled is bool &&
+        data.sfxEnabled is bool &&
+        isValidNumber(data.musicVolume, 0, 1) &&
+        isValidNumber(data.sfxVolume, 0, 1) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidFarmPlot(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.gridX is int && data.gridX >= 0 && data.gridX <= 15 &&
+        data.gridY is int && data.gridY >= 0 && data.gridY <= 15 &&
+        data.stage in ['EMPTY', 'PLANTED', 'WATERED', 'READY'] &&
+        data.cropType in ['NONE', 'TURNIP', 'STRAWBERRY', 'SUNFLOWER', 'PUMPKIN', 'LAVENDER'] &&
+        isValidNumber(data.growthProgress, 0, 1) &&
+        data.watered is bool &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPlacedFurniture(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.catalogId is string && data.catalogId.size() >= 1 && data.catalogId.size() <= 40 &&
+        data.roomX is int && data.roomX >= 0 && data.roomX <= 5 &&
+        data.roomY is int && data.roomY >= 0 && data.roomY <= 5 &&
+        data.rotation is int && data.rotation >= 0 && data.rotation <= 3 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidFishRecord(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.speciesId is string && data.speciesId.size() >= 1 && data.speciesId.size() <= 40 &&
+        data.caughtCount is int && data.caughtCount >= 0 && data.caughtCount <= 99999 &&
+        isValidNumber(data.bestLengthCm, 0, 300) &&
+        data.firstTimePhase in ['DAWN', 'DAY', 'GOLDEN_HOUR', 'DUSK', 'NIGHT'] &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'villageName', 'coins', 'dayCount', 'timeOfDayHours',
+          'timeSpeedMultiplier', 'timePaused', 'playerX', 'playerY', 'playerFacing',
+          'avatarSkin', 'avatarHairStyle', 'avatarHairColor', 'avatarOutfit',
+          'avatarOutfitColor', 'avatarHat', 'avatarAccessory',
+          'seedsTurnip', 'seedsStrawberry', 'seedsSunflower', 'seedsPumpkin', 'seedsLavender',
+          'harvestCount', 'totalFishCaught', 'ownedFurniture',
+          'musicEnabled', 'sfxEnabled', 'musicVolume', 'sfxVolume',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'villageName', 'coins', 'dayCount', 'timeOfDayHours',
+          'timeSpeedMultiplier', 'timePaused', 'playerX', 'playerY', 'playerFacing',
+          'avatarSkin', 'avatarHairStyle', 'avatarHairColor', 'avatarOutfit',
+          'avatarOutfitColor', 'avatarHat', 'avatarAccessory',
+          'seedsTurnip', 'seedsStrawberry', 'seedsSunflower', 'seedsPumpkin', 'seedsLavender',
+          'harvestCount', 'totalFishCaught', 'ownedFurniture',
+          'musicEnabled', 'sfxEnabled', 'musicVolume', 'sfxVolume',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidVillageProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidVillageProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'villageName', 'coins', 'dayCount', 'timeOfDayHours',
+          'timeSpeedMultiplier', 'timePaused', 'playerX', 'playerY', 'playerFacing',
+          'avatarSkin', 'avatarHairStyle', 'avatarHairColor', 'avatarOutfit',
+          'avatarOutfitColor', 'avatarHat', 'avatarAccessory',
+          'seedsTurnip', 'seedsStrawberry', 'seedsSunflower', 'seedsPumpkin', 'seedsLavender',
+          'harvestCount', 'totalFishCaught', 'ownedFurniture',
+          'musicEnabled', 'sfxEnabled', 'musicVolume', 'sfxVolume',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /plots/{plotId} {
+        allow get: if isOwner(userId) && isValidId(plotId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(plotId) &&
+          incoming().keys().hasAll(['userId', 'gridX', 'gridY', 'stage', 'cropType', 'growthProgress', 'watered', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'gridX', 'gridY', 'stage', 'cropType', 'growthProgress', 'watered', 'createdAt', 'updatedAt']) &&
+          isValidFarmPlot(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(plotId) &&
+          isValidFarmPlot(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'cropType', 'growthProgress', 'watered', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(plotId);
+      }
+
+      match /furniture/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(itemId) &&
+          incoming().keys().hasAll(['userId', 'catalogId', 'roomX', 'roomY', 'rotation', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'catalogId', 'roomX', 'roomY', 'rotation', 'createdAt', 'updatedAt']) &&
+          isValidPlacedFurniture(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(itemId) &&
+          isValidPlacedFurniture(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['catalogId', 'roomX', 'roomY', 'rotation', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /fish/{speciesId} {
+        allow get: if isOwner(userId) && isValidId(speciesId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(speciesId) &&
+          incoming().keys().hasAll(['userId', 'speciesId', 'caughtCount', 'bestLengthCm', 'firstTimePhase', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly(['userId', 'speciesId', 'caughtCount', 'bestLengthCm', 'firstTimePhase', 'createdAt', 'updatedAt']) &&
+          isValidFishRecord(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(speciesId) &&
+          isValidFishRecord(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['caughtCount', 'bestLengthCm', 'firstTimePhase', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(speciesId);
+      }
+    }
+  }
+}

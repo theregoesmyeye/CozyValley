@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "VillageProfile": {
+      "title": "VillageProfile",
+      "description": "Player's cozy village save state including time-of-day, coins, seeds, avatar customization, and audio preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "villageName": { "type": "string", "description": "Name of the player's village (1-30 chars)." },
+        "coins": { "type": "integer", "description": "Current village coin balance." },
+        "dayCount": { "type": "integer", "description": "Current in-game day counter." },
+        "timeOfDayHours": { "type": "number", "description": "Continuous hour of day from 0.0 to 24.0." },
+        "timeSpeedMultiplier": { "type": "integer", "description": "Day/night cycle speed multiplier (1, 3, or 10)." },
+        "timePaused": { "type": "boolean", "description": "Whether day/night cycle progression is paused." },
+        "playerX": { "type": "number", "description": "Villager isometric grid X coordinate." },
+        "playerY": { "type": "number", "description": "Villager isometric grid Y coordinate." },
+        "playerFacing": { "type": "string", "enum": ["NORTH", "SOUTH", "EAST", "WEST"] },
+        "avatarSkin": { "type": "string", "enum": ["FAIR", "WARM", "GOLDEN", "CARAMEL", "DEEP"] },
+        "avatarHairStyle": { "type": "string", "enum": ["BOB", "CURLS", "BUN", "SHORT", "PONYTAIL"] },
+        "avatarHairColor": { "type": "string", "enum": ["CHESTNUT", "HONEY", "EBONY", "AUBURN", "SILVER", "BERRY"] },
+        "avatarOutfit": { "type": "string", "enum": ["OVERALLS", "CARDIGAN", "APRON", "VEST", "SWEATER"] },
+        "avatarOutfitColor": { "type": "string", "enum": ["SAGE", "TERRACOTTA", "INDIGO", "OCHRE", "PLUM", "CREAM"] },
+        "avatarHat": { "type": "string", "enum": ["NONE", "SUNHAT", "BEANIE", "FLOWER_CROWN", "BERET"] },
+        "avatarAccessory": { "type": "string", "enum": ["NONE", "GLASSES", "SCARF", "BACKPACK"] },
+        "seedsTurnip": { "type": "integer" },
+        "seedsStrawberry": { "type": "integer" },
+        "seedsSunflower": { "type": "integer" },
+        "seedsPumpkin": { "type": "integer" },
+        "seedsLavender": { "type": "integer" },
+        "harvestCount": { "type": "integer" },
+        "totalFishCaught": { "type": "integer" },
+        "ownedFurniture": { "type": "array", "description": "Catalog IDs of furniture items owned by the player (max 40)." },
+        "musicEnabled": { "type": "boolean" },
+        "sfxEnabled": { "type": "boolean" },
+        "musicVolume": { "type": "number" },
+        "sfxVolume": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "villageName", "coins", "dayCount", "timeOfDayHours",
+        "timeSpeedMultiplier", "timePaused", "playerX", "playerY", "playerFacing",
+        "avatarSkin", "avatarHairStyle", "avatarHairColor", "avatarOutfit",
+        "avatarOutfitColor", "avatarHat", "avatarAccessory",
+        "seedsTurnip", "seedsStrawberry", "seedsSunflower", "seedsPumpkin", "seedsLavender",
+        "harvestCount", "totalFishCaught", "ownedFurniture",
+        "musicEnabled", "sfxEnabled", "musicVolume", "sfxVolume",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "FarmPlot": {
+      "title": "FarmPlot",
+      "description": "State of a single isometric garden soil plot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gridX": { "type": "integer" },
+        "gridY": { "type": "integer" },
+        "stage": { "type": "string", "enum": ["EMPTY", "PLANTED", "WATERED", "READY"] },
+        "cropType": { "type": "string", "enum": ["NONE", "TURNIP", "STRAWBERRY", "SUNFLOWER", "PUMPKIN", "LAVENDER"] },
+        "growthProgress": { "type": "number" },
+        "watered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gridX", "gridY", "stage", "cropType", "growthProgress", "watered", "createdAt", "updatedAt"]
+    },
+    "PlacedFurniture": {
+      "title": "PlacedFurniture",
+      "description": "A piece of furniture placed inside the player's cutaway cottage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "catalogId": { "type": "string" },
+        "roomX": { "type": "integer" },
+        "roomY": { "type": "integer" },
+        "rotation": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "catalogId", "roomX", "roomY", "rotation", "createdAt", "updatedAt"]
+    },
+    "FishRecord": {
+      "title": "FishRecord",
+      "description": "Journal record for a caught fish species.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "speciesId": { "type": "string" },
+        "caughtCount": { "type": "integer" },
+        "bestLengthCm": { "type": "number" },
+        "firstTimePhase": { "type": "string", "enum": ["DAWN", "DAY", "GOLDEN_HOUR", "DUSK", "NIGHT"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "speciesId", "caughtCount", "bestLengthCm", "firstTimePhase", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/VillageProfile" },
+      "description": "Single village save profile owned by the authenticated user."
+    },
+    "/users/{userId}/plots/{plotId}": {
+      "schema": { "$ref": "#/entities/FarmPlot" },
+      "description": "Subcollection of garden farm plots owned by the authenticated user."
+    },
+    "/users/{userId}/furniture/{itemId}": {
+      "schema": { "$ref": "#/entities/PlacedFurniture" },
+      "description": "Subcollection of placed house interior furniture items."
+    },
+    "/users/{userId}/fish/{speciesId}": {
+      "schema": { "$ref": "#/entities/FishRecord" },
+      "description": "Subcollection of caught fish journal entries."
+    }
+  }
+}

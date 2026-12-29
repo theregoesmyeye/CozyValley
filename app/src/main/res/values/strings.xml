@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Cozy Valley</string>
+    <string name="auth_tagline">Plant gardens, fish by moonlight, and light every cottage window in your own peaceful valley.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_cloud_note">Your village, crops, fish journal, and cottage decor sync safely to your Google account.</string>
+    <string name="nav_village">Village</string>
+    <string name="nav_farm">Farm</string>
+    <string name="nav_fish">Fish</string>
+    <string name="nav_decor">Decor</string>
+    <string name="nav_avatar">Avatar</string>
+    <string name="phase_dawn">Dawn</string>
+    <string name="phase_day">Day</string>
+    <string name="phase_golden_hour">Golden Hour</string>
+    <string name="phase_dusk">Dusk</string>
+    <string name="phase_night">Night</string>
+    <string name="sky_sheet_title">Sky &amp; Daylight</string>
+    <string name="sky_sheet_subtitle">Adjust the sun arc to watch shadows shift and cottage windows glow warm.</string>
+    <string name="audio_sheet_title">Ambience &amp; Music</string>
+    <string name="audio_music_label">Relaxing Village Music</string>
+    <string name="audio_sfx_label">Cozy Sound Effects</string>
+    <string name="farm_sheet_title">Garden Seeds</string>
+    <string name="fish_sheet_title">Pond &amp; Journal</string>
+    <string name="decor_sheet_title">Cottage Decor</string>
+    <string name="avatar_sheet_title">Customize Villager</string>
+    <string name="sign_out">Sign out</string>
+    <string name="retry">Retry</string>
+    <string name="cd_village_hero">Cozy isometric village at twilight with glowing windows</string>
+    <string name="cd_audio_settings">Audio settings</string>
+    <string name="cd_time_controls">Day and night cycle controls</string>
+    <string name="cd_sign_out">Account menu</string>
+    <string name="cd_enter_cottage">Enter cottage</string>
+    <string name="cd_exit_cottage">Step outside</string>
+    <string name="cd_close_sheet">Close panel</string>
+</resources>
