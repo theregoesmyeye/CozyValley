@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "771086954480",
+    "project_id": "cozy-valley",
+    "storage_bucket": "cozy-valley.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:771086954480:android:7a88ac7f6ebeda15fcf735",
+        "android_client_info": {
+          "package_name": "com.lilithivey.cozyvalley"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "771086954480-8n5tkk4h9bqsjbjr4ird420p9cvh13sr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDadAinM8vpyXdU9VLVuYZ-X29VxVfqBfk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "771086954480-8n5tkk4h9bqsjbjr4ird420p9cvh13sr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

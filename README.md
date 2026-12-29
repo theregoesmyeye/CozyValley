@@ -52,11 +52,11 @@ keytool -genkeypair -v -keystore debug.keystore -storepass android \
   -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 ```
 
-Cloud sync needs your own Firebase project: drop your `google-services.json`
-into `app/` and point `firestore_database_id` in
-`app/src/main/res/values/firebase_applet_config.xml` at your Firestore
-database. Without it the app still builds — the google-services plugin is set
-to warn instead of fail — but sign-in and sync won't work.
+Cloud sync runs on the Cozy Valley Firebase project
+(`cozy-valley`): `app/google-services.json` is committed and
+`firestore_database_id` points at the `(default)` Firestore database.
+Security rules live in `firestore.rules` — each signed-in villager can only
+read and write their own `users/{uid}` tree.
 
 ## Status
 

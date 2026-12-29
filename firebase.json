@@ -1,7 +1,7 @@
 {
   "firestore": [
     {
-      "database": "ai-studio-android-cozyvall-15311de1-2082-41c2-9e46-9bbbca5f3154",
+      "database": "(default)",
       "rules": "firestore.rules"
     }
   ],
