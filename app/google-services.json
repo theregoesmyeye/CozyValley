@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "771086954480-hh1fid1tpd31gu319jui7bbmqho6ube9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.lilithivey.cozyvalley",
+            "certificate_hash": "a04578d5dca80b7f11bad259bc1de25002eec0e4"
+          }
+        },
+        {
           "client_id": "771086954480-8n5tkk4h9bqsjbjr4ird420p9cvh13sr.apps.googleusercontent.com",
           "client_type": 3
         }
